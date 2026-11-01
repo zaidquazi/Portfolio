@@ -9,7 +9,7 @@ import styles from './Achievements.module.css';
 interface Achievement {
   id: string;
   title: string;
-  category: 'Internship Certificate' | 'Verified Course' | 'Specialized Skill';
+  category: 'Internship Certificate' | 'Verified Course' | 'Specialized Skill' | 'Hackathon Certificate';
   organization: string;
   date: string;
   description: string;
@@ -33,6 +33,18 @@ const achievements: Achievement[] = [
     keyLearning: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
     imageUrl: "/certificates/internship.jpg",
     isFeatured: true
+  },
+  {
+    id: "cert-sih-2026",
+    title: "Internal Smart India Hackathon - 2026",
+    category: "Hackathon Certificate",
+    organization: "G H Raisoni University & IIC (Ministry of Education)",
+    date: "Sep 9, 2026",
+    description: "Participated in the Internal Smart India Hackathon 2026 with Team TechNova, engineering and presenting innovative software solutions under AICTE & MoE Innovation Cell guidelines.",
+    badge: "Verified Hackathon",
+    credentialId: "Certificate No: GHRUA/SIH/26/106",
+    keyLearning: ["Team TechNova", "Rapid Prototyping", "Full-Stack Engineering", "Problem Solving", "System Architecture"],
+    imageUrl: "/certificates/hackthon.png"
   },
   {
     id: "cert-sql",
@@ -114,7 +126,7 @@ export function Achievements() {
       <Reveal delay={100} animation="fade-up">
         <div className={styles.metricsBanner}>
           <div className={styles.metricCard}>
-            <span className={styles.metricValue}>5</span>
+            <span className={styles.metricValue}>{achievements.length}</span>
             <span className={styles.metricLabel}>Verified Certifications</span>
           </div>
           <div className={styles.metricCard}>
@@ -138,7 +150,7 @@ export function Achievements() {
           const isFeatured = !!item.isFeatured;
 
           return (
-            <Reveal key={item.id} delay={140 + index * 50} animation="fade-up">
+            <Reveal key={item.id} delay={140 + index * 50} animation="fade-up" className={styles.gridItem}>
               <div
                 className={`${styles.card} ${isFeatured ? styles.featuredCard : ''}`}
                 onClick={() => setSelectedCert(item)}
@@ -182,7 +194,11 @@ export function Achievements() {
                     <span className={styles.credentialId}>{item.credentialId}</span>
                   </div>
                   <span className={styles.verifyAction}>
-                    {isFeatured ? 'Verify Internship Credential ↗' : 'Verify Credential ↗'}
+                    {item.category === 'Internship Certificate'
+                      ? 'Verify Internship Credential ↗'
+                      : item.category === 'Hackathon Certificate'
+                      ? 'Verify Hackathon Credential ↗'
+                      : 'Verify Credential ↗'}
                   </span>
                 </div>
 
